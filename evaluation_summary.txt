@@ -1,0 +1,27 @@
+VENUE INTELLIGENCE APP - PERFORMANCE EVALUATION
+================================================
+
+Data Coverage:
+- Event fetch success rate: 100.0% across 11 WC2026 venues
+- Average events per venue: 7.9
+- Total events found: 87
+- Category distribution: Sports 66.7%  Other 20.7%  Music 12.6%
+- Venues with zero events: 0 (None)
+
+LLM Enrichment:
+- Insight success rate: 100.0%
+- Average insight generation time: 6198ms
+- Event enrichment success rate: 100.0%
+- Average enrichment time per venue: 10058ms
+
+Caching:
+- Cache miss response time: 10656ms
+- Cache hit response time: 12ms
+- Speedup factor: 888.0x faster
+- Venues tested for cache: 5
+
+API Performance:
+- Average response time: 8103ms
+- P95 response time: 16304ms
+- P99 response time: 17312ms
+- Success rate: 100.0% across 22 requests

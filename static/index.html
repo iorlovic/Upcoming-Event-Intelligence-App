@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venue Intelligence — 2026 FIFA World Cup USA</title>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo-text">Venue Intelligence</span>
+    </div>
+    <div class="header-center">
+      <span class="wc-title">&#9917; 2026 FIFA World Cup USA</span>
+    </div>
+    <div class="header-right">
+      <select id="cityFilter" class="city-filter">
+        <option value="">All Cities</option>
+        <option value="metlife">East Rutherford, NJ</option>
+        <option value="sofi">Inglewood, CA</option>
+        <option value="att">Arlington, TX</option>
+        <option value="levis">Santa Clara, CA</option>
+        <option value="hardrock">Miami Gardens, FL</option>
+        <option value="mercedesbenz">Atlanta, GA</option>
+        <option value="arrowhead">Kansas City, MO</option>
+        <option value="gillette">Foxborough, MA</option>
+        <option value="lincolnfinancial">Philadelphia, PA</option>
+        <option value="lumenfield">Seattle, WA</option>
+        <option value="cottonbowl">Dallas, TX</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <main class="app-main">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Default welcome state -->
+      <div class="sidebar-welcome" id="sidebarWelcome">
+        <div class="welcome-icon">&#9917;</div>
+        <h2 class="welcome-title">Explore WC2026 Venues</h2>
+        <p class="welcome-subtitle">Select a stadium on the map to explore World Cup matches and upcoming events</p>
+
+        <div class="stadium-list" id="stadiumList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Stadium selected state -->
+      <div class="sidebar-detail" id="sidebarDetail" style="display:none;">
+        <div class="detail-header">
+          <button class="back-btn" id="backBtn">&#8592; All Stadiums</button>
+          <h2 class="detail-name" id="detailName"></h2>
+          <p class="detail-city" id="detailCity"></p>
+          <p class="detail-capacity" id="detailCapacity"></p>
+          <div class="venue-badge" id="venueBadge" style="display:none;"></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="matches">World Cup Matches</button>
+          <button class="tab-btn" data-tab="events">All Events</button>
+          <button class="tab-btn" data-tab="info">Stadium Info</button>
+        </div>
+
+        <!-- Tab panels -->
+        <div class="tab-content" id="tabMatches">
+          <div class="matches-list" id="matchesList"></div>
+        </div>
+
+        <div class="tab-content" id="tabEvents" style="display:none;">
+          <div class="events-loading" id="eventsLoading" style="display:none;">
+            <div class="spinner"></div>
+            <p>Fetching live events&hellip;</p>
+          </div>
+          <div class="events-list" id="eventsList"></div>
+        </div>
+
+        <div class="tab-content" id="tabInfo" style="display:none;">
+          <div class="info-panel" id="infoPanel"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAP -->
+    <div class="map-container">
+      <div id="map"></div>
+
+      <!-- Map legend -->
+      <div class="map-legend">
+        <div class="legend-title">Map Legend</div>
+        <div class="legend-item"><span class="legend-dot final"></span> Final Venue</div>
+        <div class="legend-item"><span class="legend-dot semi"></span> Semifinal Venue</div>
+        <div class="legend-item"><span class="legend-dot standard"></span> Group / Knockout</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

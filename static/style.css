@@ -1,0 +1,706 @@
+/* ==========================================================================
+   Venue Intelligence — 2026 FIFA World Cup USA
+   style.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Reset / base
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:           #0a0a1a;
+  --sidebar-bg:   #0d1117;
+  --card-bg:      #1a1f2e;
+  --card-border:  #2a3040;
+  --gold:         #FFD700;
+  --gold-dim:     #c8a800;
+  --red:          #C8102E;
+  --red-dim:      #9e0022;
+  --white:        #ffffff;
+  --gray:         #8b95a8;
+  --light:        #cccccc;
+  --blue:         #3b82f6;
+  --purple:       #8b5cf6;
+  --orange:       #f97316;
+  --tab-active-border: var(--gold);
+  --transition:   0.25s ease;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 20px;
+  background: #060610;
+  border-bottom: 1px solid #1e2535;
+  z-index: 1000;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+.wc-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.03em;
+}
+
+.city-filter {
+  background: #1a1f2e;
+  border: 1px solid #2a3040;
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.city-filter:hover,
+.city-filter:focus {
+  border-color: var(--gold);
+}
+
+.city-filter option {
+  background: #1a1f2e;
+}
+
+/* --------------------------------------------------------------------------
+   Main layout — split screen
+   -------------------------------------------------------------------------- */
+.app-main {
+  display: flex;
+  height: calc(100vh - 56px);
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar — 35%
+   -------------------------------------------------------------------------- */
+.sidebar {
+  width: 35%;
+  min-width: 320px;
+  max-width: 480px;
+  background: var(--sidebar-bg);
+  border-right: 1px solid #1e2535;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Welcome state */
+.sidebar-welcome {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.sidebar-welcome::-webkit-scrollbar { width: 4px; }
+.sidebar-welcome::-webkit-scrollbar-track { background: transparent; }
+.sidebar-welcome::-webkit-scrollbar-thumb { background: #2a3040; border-radius: 2px; }
+
+.welcome-icon {
+  font-size: 40px;
+  text-align: center;
+  margin-top: 28px;
+  margin-bottom: 10px;
+}
+
+.welcome-title {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.welcome-subtitle {
+  font-size: 13px;
+  color: var(--gray);
+  text-align: center;
+  line-height: 1.5;
+  padding: 0 24px;
+  margin-bottom: 24px;
+}
+
+/* Stadium list cards */
+.stadium-list {
+  padding: 0 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stadium-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stadium-card:hover {
+  border-color: var(--gold);
+  background: #20253a;
+}
+
+.stadium-card-left .sc-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+
+.stadium-card-left .sc-location {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.stadium-card-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sc-matches {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+  background: rgba(255, 215, 0, 0.1);
+  padding: 3px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.sc-special {
+  font-size: 16px;
+}
+
+/* Detail state */
+.sidebar-detail {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.detail-header {
+  padding: 16px 16px 0;
+  flex-shrink: 0;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: opacity var(--transition);
+}
+
+.back-btn:hover { opacity: 0.7; }
+
+.detail-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.detail-city {
+  font-size: 14px;
+  color: var(--gray);
+  margin-bottom: 4px;
+}
+
+.detail-capacity {
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 10px;
+}
+
+.detail-capacity::before { content: "👤  "; }
+
+.venue-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.venue-badge.final {
+  background: var(--gold);
+  color: #000;
+}
+
+.venue-badge.semifinal {
+  background: var(--red);
+  color: var(--white);
+}
+
+/* --------------------------------------------------------------------------
+   Tabs
+   -------------------------------------------------------------------------- */
+.tabs {
+  display: flex;
+  padding: 0 16px;
+  border-bottom: 1px solid #1e2535;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--gray);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 10px 8px;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tab-btn:hover { color: var(--white); }
+
+.tab-btn.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* Tab content */
+.tab-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 12px;
+}
+
+.tab-content::-webkit-scrollbar { width: 4px; }
+.tab-content::-webkit-scrollbar-track { background: transparent; }
+.tab-content::-webkit-scrollbar-thumb { background: #2a3040; border-radius: 2px; }
+
+/* Tab fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tab-content { animation: fadeIn 0.2s ease; }
+
+/* --------------------------------------------------------------------------
+   Matches tab
+   -------------------------------------------------------------------------- */
+.match-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #1e2535;
+}
+
+.match-item:last-child { border-bottom: none; }
+
+.match-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.badge-opening   { background: rgba(255,215,0,0.15); color: #ffd700; border: 1px solid rgba(255,215,0,0.3); }
+.badge-group     { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+.badge-r32       { background: rgba(139,92,246,0.15); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); }
+.badge-quarter   { background: rgba(249,115,22,0.15);  color: #fb923c; border: 1px solid rgba(249,115,22,0.3); }
+.badge-semi      { background: rgba(200,16,46,0.15);   color: #f87171; border: 1px solid rgba(200,16,46,0.3); }
+.badge-final     { background: rgba(255,215,0,0.25);   color: #ffd700; border: 1px solid var(--gold); box-shadow: 0 0 8px rgba(255,215,0,0.2); }
+
+.match-info .match-teams {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 3px;
+}
+
+.match-info .match-datetime {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+.host-banner {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.host-banner.final {
+  background: rgba(255,215,0,0.12);
+  border: 1px solid rgba(255,215,0,0.4);
+  color: var(--gold);
+}
+
+.host-banner.semifinal {
+  background: rgba(200,16,46,0.12);
+  border: 1px solid rgba(200,16,46,0.4);
+  color: #f87171;
+}
+
+/* --------------------------------------------------------------------------
+   Events tab
+   -------------------------------------------------------------------------- */
+.events-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  gap: 12px;
+  color: var(--gray);
+  font-size: 13px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid #2a3040;
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.event-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+  transition: border-color var(--transition);
+}
+
+.event-card:hover { border-color: var(--gold-dim); }
+
+.event-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.event-datetime {
+  font-size: 12px;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+.event-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.event-category {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.cat-sports { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+.cat-music  { background: rgba(139,92,246,0.15); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); }
+.cat-other  { background: rgba(100,116,139,0.15); color: #94a3b8; border: 1px solid rgba(100,116,139,0.3); }
+
+.event-ai-summary {
+  font-size: 12px;
+  color: var(--light);
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.ticket-btn {
+  display: inline-block;
+  background: rgba(255,215,0,0.1);
+  border: 1px solid rgba(255,215,0,0.3);
+  color: var(--gold);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background var(--transition);
+}
+
+.ticket-btn:hover {
+  background: rgba(255,215,0,0.2);
+}
+
+.no-events-msg {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.no-events-msg .no-events-icon { font-size: 32px; margin-bottom: 10px; }
+
+/* --------------------------------------------------------------------------
+   Stadium Info tab
+   -------------------------------------------------------------------------- */
+.info-panel {}
+
+.info-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #1e2535;
+  font-size: 13px;
+}
+
+.info-stat-row:last-of-type { border-bottom: none; }
+
+.info-label { color: var(--gray); }
+.info-value { color: var(--white); font-weight: 600; }
+
+.insight-block {
+  background: var(--card-bg);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  margin: 16px 0;
+  font-size: 13px;
+  color: var(--light);
+  line-height: 1.65;
+}
+
+.insight-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  color: var(--gray);
+  font-size: 13px;
+}
+
+.rounds-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.round-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   Map container
+   -------------------------------------------------------------------------- */
+.map-container {
+  flex: 1;
+  position: relative;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+/* Leaflet overrides */
+.leaflet-container { background: #e8e8e8; }
+
+/* --------------------------------------------------------------------------
+   Custom Leaflet markers
+   -------------------------------------------------------------------------- */
+.venue-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 3px solid rgba(0,0,0,0.4);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  font-size: 14px;
+}
+
+.venue-marker:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 16px rgba(255,215,0,0.5);
+}
+
+.venue-marker.standard {
+  width: 36px;
+  height: 36px;
+  background: var(--gold);
+}
+
+.venue-marker.semifinal {
+  width: 42px;
+  height: 42px;
+  background: var(--red);
+}
+
+.venue-marker.final {
+  width: 50px;
+  height: 50px;
+  background: var(--gold);
+  border: 3px solid #fff;
+  animation: pulse-final 2.5s infinite;
+}
+
+.venue-marker.selected {
+  box-shadow: 0 0 0 4px rgba(255,215,0,0.6), 0 0 20px rgba(255,215,0,0.4);
+  transform: scale(1.2);
+}
+
+@keyframes pulse-final {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.5); }
+  50%       { box-shadow: 0 0 0 10px rgba(255,215,0,0); }
+}
+
+/* Leaflet tooltip */
+.leaflet-tooltip {
+  background: #0d1117;
+  border: 1px solid #2a3040;
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.leaflet-tooltip-top::before {
+  border-top-color: #2a3040;
+}
+
+/* Dimmed marker for city filter */
+.venue-marker.dimmed {
+  opacity: 0.25;
+  filter: grayscale(60%);
+}
+
+/* --------------------------------------------------------------------------
+   Map legend
+   -------------------------------------------------------------------------- */
+.map-legend {
+  position: absolute;
+  bottom: 24px;
+  right: 12px;
+  background: rgba(13,17,23,0.92);
+  border: 1px solid #2a3040;
+  border-radius: 10px;
+  padding: 12px 14px;
+  z-index: 500;
+  backdrop-filter: blur(8px);
+}
+
+.legend-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--light);
+  margin-bottom: 5px;
+}
+
+.legend-item:last-child { margin-bottom: 0; }
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-dot.final    { background: var(--gold); box-shadow: 0 0 6px rgba(255,215,0,0.5); }
+.legend-dot.semi     { background: var(--red); }
+.legend-dot.standard { background: var(--gold); opacity: 0.65; }
+
+/* --------------------------------------------------------------------------
+   Scrollbar global
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a3040; border-radius: 3px; }
